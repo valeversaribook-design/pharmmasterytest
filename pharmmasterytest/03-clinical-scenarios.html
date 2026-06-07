@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmMastery | 03 — Clinical Scenarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-home">
+    <div class="rx-icon">R<span>x</span></div>
+    <span>Home</span>
+  </a>
+  <div class="nav-steps">
+    <a href="01-transformation-mirror.html" class="nav-step">01</a>
+    <a href="02-progressive-checkpoints.html" class="nav-step">02</a>
+    <a href="03-clinical-scenarios.html" class="nav-step active">03</a>
+    <a href="04-suffix-decoder.html" class="nav-step">04</a>
+    <a href="05-exam-simulator.html" class="nav-step">05</a>
+    <a href="06-weak-spot-finder.html" class="nav-step">06</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="comp-header">
+    <div class="comp-num">03</div>
+    <div class="comp-title">
+      <h1>CLINICAL SCENARIOS</h1>
+      <p>Real patients. Real decisions. Use everything you have built.</p>
+    </div>
+  </div>
+
+  <div class="sc-tabs" id="sc-tabs"></div>
+  <div id="sc-content"></div>
+
+  <div class="comp-nav">
+    <a href="02-progressive-checkpoints.html" class="btn btn-secondary">← 02</a>
+    <a href="04-suffix-decoder.html" class="btn btn-primary">Component 04 →</a>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+let cur = 0;
+
+function buildTabs() {
+  document.getElementById('sc-tabs').innerHTML = SCENARIOS.map((s,i) =>
+    `<button class="sc-tab ${i===0?'active':''}" onclick="load(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function load(i) {
+  cur = i;
+  const s = SCENARIOS[i];
+  document.querySelectorAll('.sc-tab').forEach((t,ti) => t.classList.toggle('active', ti===i));
+
+  const qs = s.questions.map((q,qi) => `
+    <div class="sc-q">
+      <div class="sc-q-num">QUESTION ${qi+1}</div>
+      <p>${q}</p>
+      <textarea placeholder="Your answer..." rows="3"></textarea>
+      <button class="btn-ghost" onclick="toggleAns(this)">SHOW ANSWER</button>
+      <div class="ans-reveal-box"><p>${s.answers[qi]}</p></div>
+    </div>`).join('');
+
+  document.getElementById('sc-content').innerHTML = `
+    <div class="sc-card">
+      <div class="sc-head">
+        <div class="sc-patient">
+          <span class="sc-patient-name">${s.patient}</span>
+          <span class="sc-tag">${s.tag}</span>
+        </div>
+        <p class="sc-sit">${s.situation}</p>
+      </div>
+      <div class="sc-body">${qs}</div>
+    </div>
+    <div class="callout">
+      These patients were not in this book. These situations were not scripted for you.<br>
+      But you had everything you needed to reason through every one of them.<br>
+      <span class="accent-c">That is clinical thinking. That is what you built.</span>
+    </div>`;
+  window.scrollTo({ top: document.getElementById('sc-content').offsetTop - 80, behavior:'smooth' });
+}
+
+function toggleAns(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? 'HIDE ANSWER' : 'SHOW ANSWER';
+}
+
+buildTabs();
+load(0);
+</script>
+</body>
+</html>

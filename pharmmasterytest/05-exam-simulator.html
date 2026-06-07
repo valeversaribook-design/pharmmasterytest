@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmMastery | 05 — Exam Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-home">
+    <div class="rx-icon">R<span>x</span></div>
+    <span>Home</span>
+  </a>
+  <div class="nav-steps">
+    <a href="01-transformation-mirror.html" class="nav-step">01</a>
+    <a href="02-progressive-checkpoints.html" class="nav-step">02</a>
+    <a href="03-clinical-scenarios.html" class="nav-step">03</a>
+    <a href="04-suffix-decoder.html" class="nav-step">04</a>
+    <a href="05-exam-simulator.html" class="nav-step active">05</a>
+    <a href="06-weak-spot-finder.html" class="nav-step">06</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="comp-header">
+    <div class="comp-num">05</div>
+    <div class="comp-title">
+      <h1>REAL EXAM SIMULATOR</h1>
+      <p>25 questions. Three exam formats. Real pressure.</p>
+    </div>
+  </div>
+
+  <div class="card" id="exam-intro" style="text-align:center;">
+    <p>Do not look back at the book. Do not check your notes. <span class="accent-c">Sit down and take the exam.</span></p>
+    <div class="exam-stats">
+      <div class="stat-box"><span class="stat-n">25</span><span class="stat-l">Questions</span></div>
+      <div class="stat-box"><span class="stat-n">3</span><span class="stat-l">Formats</span></div>
+      <div class="stat-box"><span class="stat-n">NCLEX</span><span class="stat-l">PTCB · USMLE</span></div>
+    </div>
+    <button class="btn btn-primary" onclick="startExam()">START EXAM</button>
+  </div>
+
+  <div id="exam-qs" class="hidden"></div>
+  <div id="exam-res" class="hidden"></div>
+
+  <div class="comp-nav">
+    <a href="04-suffix-decoder.html" class="btn btn-secondary">← 04</a>
+    <a href="06-weak-spot-finder.html" class="btn btn-primary">Component 06 →</a>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+let answers = {}, submitted = false;
+
+const SECTIONS = [
+  { key:'nclex', label:'NCLEX FORMAT', cls:'exam-badge-nclex', desc:'Part A — 10 questions — Patient safety and clinical priority' },
+  { key:'ptcb',  label:'PTCB FORMAT',  cls:'exam-badge-ptcb',  desc:'Part B — 10 questions — Drug interactions and classifications' },
+  { key:'usmle', label:'USMLE FORMAT', cls:'exam-badge-usmle', desc:'Part C — 5 questions — Clinical diagnostic reasoning' }
+];
+
+function startExam() {
+  document.getElementById('exam-intro').classList.add('hidden');
+  answers = {}; submitted = false;
+  const c = document.getElementById('exam-qs');
+  c.classList.remove('hidden');
+  const L = ['A','B','C','D','E'];
+  let html = '';
+  SECTIONS.forEach(sec => {
+    const qs = EXAM_QUESTIONS.filter(q => q.section === sec.key);
+    html += `<div class="exam-sec-hd"><span class="${sec.cls}">${sec.label}</span><span class="exam-sec-desc">${sec.desc}</span></div>`;
+    qs.forEach(q => {
+      html += `<div class="eq-card" id="eq-${q.num}">
+        <div class="eq-head"><span class="eq-num">Q${q.num}</span><span class="${sec.cls}" style="font-size:0.65rem;">${sec.label}</span></div>
+        <div class="eq-body"><p>${q.question}</p></div>
+        <div class="eq-opts">
+          ${q.options.map((o,oi) => `
+            <button class="eq-opt" onclick="pick(${q.num},${oi})" id="eq-${q.num}-${oi}">
+              <span class="eq-opt-l">${L[oi]}</span>
+              <span class="eq-opt-t">${o}</span>
+            </button>`).join('')}
+        </div>
+      </div>`;
+    });
+  });
+  html += `<button class="btn btn-primary btn-full" onclick="submit()">SUBMIT EXAM</button>`;
+  c.innerHTML = html;
+}
+
+function pick(qn, oi) {
+  if (submitted) return;
+  document.querySelectorAll(`[id^="eq-${qn}-"]`).forEach(b => b.classList.remove('selected'));
+  document.getElementById(`eq-${qn}-${oi}`).classList.add('selected');
+  answers[qn] = oi;
+}
+
+function submit() {
+  submitted = true;
+  let total=0, nclex=0, ptcb=0, usmle=0;
+  EXAM_QUESTIONS.forEach(q => {
+    const sel = answers[q.num];
+    q.options.forEach((_,oi) => {
+      const b = document.getElementById(`eq-${q.num}-${oi}`);
+      if (!b) return;
+      b.classList.remove('selected');
+      if (oi===q.correct) b.classList.add('correct');
+      else if (oi===sel && sel!==q.correct) b.classList.add('wrong');
+      b.onclick = null;
+    });
+    if (sel===q.correct) {
+      total++;
+      if (q.section==='nclex') nclex++;
+      if (q.section==='ptcb')  ptcb++;
+      if (q.section==='usmle') usmle++;
+    }
+  });
+
+  const msg = (w,t) => {
+    if (w===0)  return `<span style="color:var(--green)">Strong — move forward with confidence.</span>`;
+    if (w<=2)   return `<span style="color:var(--cyan)">Minor gaps. Review indicated modules.</span>`;
+    if (w<=4)   return `<span style="color:var(--yellow)">Needs attention. Re-read all indicated modules.</span>`;
+    return `<span style="color:var(--magenta)">Return to full Part. Do not sit exam until below 3 wrong.</span>`;
+  };
+
+  const r = document.getElementById('exam-res');
+  r.classList.remove('hidden');
+  r.innerHTML = `
+    <div class="exam-results-card">
+      <div class="res-score">${total}/25</div>
+      <div class="res-lbl">Total Score</div>
+      <div class="res-bkd">
+        <div class="res-bkd-item"><span class="res-bkd-s" style="color:var(--green)">${nclex}/10</span><span class="res-bkd-l">NCLEX</span></div>
+        <div class="res-bkd-item"><span class="res-bkd-s" style="color:var(--cyan)">${ptcb}/10</span><span class="res-bkd-l">PTCB</span></div>
+        <div class="res-bkd-item"><span class="res-bkd-s" style="color:var(--magenta)">${usmle}/5</span><span class="res-bkd-l">USMLE</span></div>
+      </div>
+      <div style="text-align:left;border-top:1px solid var(--border);padding-top:1.2rem;margin-top:0.5rem;">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.45rem;">NCLEX (${10-nclex} wrong): ${msg(10-nclex,10)}</p>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.45rem;">PTCB (${10-ptcb} wrong): ${msg(10-ptcb,10)}</p>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0;">USMLE (${5-usmle} wrong): ${msg(5-usmle,5)}</p>
+      </div>
+      <p style="margin-top:1.4rem;font-size:0.93rem;color:var(--muted);">Now go to the Weak Spot Finder — <span class="accent-c">close every gap.</span></p>
+      <a href="06-weak-spot-finder.html" class="btn btn-primary" style="display:inline-flex;margin-top:1rem;">GO TO WEAK SPOT FINDER →</a>
+    </div>`;
+  r.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+</script>
+</body>
+</html>

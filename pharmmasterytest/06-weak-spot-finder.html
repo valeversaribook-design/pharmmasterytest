@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmMastery | 06 — Weak Spot Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-home">
+    <div class="rx-icon">R<span>x</span></div>
+    <span>Home</span>
+  </a>
+  <div class="nav-steps">
+    <a href="01-transformation-mirror.html" class="nav-step">01</a>
+    <a href="02-progressive-checkpoints.html" class="nav-step">02</a>
+    <a href="03-clinical-scenarios.html" class="nav-step">03</a>
+    <a href="04-suffix-decoder.html" class="nav-step">04</a>
+    <a href="05-exam-simulator.html" class="nav-step">05</a>
+    <a href="06-weak-spot-finder.html" class="nav-step active">06</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="comp-header">
+    <div class="comp-num">06</div>
+    <div class="comp-title">
+      <h1>WEAK SPOT FINDER</h1>
+      <p>Not a score. A map.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p>For every question you got wrong, find it below. <span class="accent-c">Follow the direction. Return to the book. Fix the gap.</span></p>
+    <h4 style="font-family:var(--font-d);font-size:0.82rem;letter-spacing:0.08em;margin:0.9rem 0 0.5rem;">HOW TO USE THIS PAGE</h4>
+    <ol>
+      <li>Take your Real Exam Simulator answer sheet</li>
+      <li>Circle every question you got wrong</li>
+      <li>Find each wrong question in the tables below</li>
+      <li>Go directly to the module indicated</li>
+      <li>Re-read that module completely</li>
+      <li>Re-answer the question without looking at the answer key</li>
+      <li>Only move forward when you get it right</li>
+    </ol>
+  </div>
+
+  <div id="ws-tables"></div>
+
+  <div class="card action-plan">
+    <h3>YOUR ACTION PLAN</h3>
+    <p style="color:var(--muted);margin-bottom:1rem;">Write your three weakest modules here:</p>
+    <div class="action-fields">
+      <div class="action-row"><span class="action-n">1.</span><input type="text" placeholder="Weakest module..."></div>
+      <div class="action-row"><span class="action-n">2.</span><input type="text" placeholder="Second weakest..."></div>
+      <div class="action-row"><span class="action-n">3.</span><input type="text" placeholder="Third weakest..."></div>
+    </div>
+    <p class="closing accent-m">A wrong answer is not a failure. It is a location.<br>Fix the gap. Trust the system. <span class="accent-c">You are almost there.</span></p>
+  </div>
+
+  <div class="comp-nav">
+    <a href="05-exam-simulator.html" class="btn btn-secondary">← 05</a>
+    <a href="final.html" class="btn btn-primary">COMPLETE THE BONUS →</a>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+function buildTables() {
+  const score = `
+    <div class="ws-score-box">
+      <h3>YOUR WEAK SPOT SCORE</h3>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:0.75rem;">Count your wrong answers by section:</p>
+      <div class="ws-score-inputs">
+        <div class="ws-si-grp"><label>NCLEX WRONG</label><div><input type="number" min="0" max="10" placeholder="0"><span style="color:var(--muted);font-size:0.82rem;">/ 10</span></div></div>
+        <div class="ws-si-grp"><label>PTCB WRONG</label><div><input type="number" min="0" max="10" placeholder="0"><span style="color:var(--muted);font-size:0.82rem;">/ 10</span></div></div>
+        <div class="ws-si-grp"><label>USMLE WRONG</label><div><input type="number" min="0" max="5" placeholder="0"><span style="color:var(--muted);font-size:0.82rem;">/ 5</span></div></div>
+      </div>
+      <div class="ws-interp">
+        <div class="ws-interp-row"><span class="ws-range" style="color:var(--green)">0 wrong</span><span>Strong — move forward with confidence.</span></div>
+        <div class="ws-interp-row"><span class="ws-range" style="color:var(--cyan)">1–2 wrong</span><span>Minor gaps. Return to indicated modules.</span></div>
+        <div class="ws-interp-row"><span class="ws-range" style="color:var(--yellow)">3–4 wrong</span><span>Needs attention. Re-read all indicated modules before exam day.</span></div>
+        <div class="ws-interp-row"><span class="ws-range" style="color:var(--magenta)">5+ wrong</span><span>Return to the full Part. Do not sit the exam until below 3 wrong.</span></div>
+      </div>
+    </div>`;
+
+  const table = (title, data, cls) => `
+    <div class="ws-table-sec">
+      <div class="ws-table-title"><span class="${cls}">${title}</span></div>
+      <table class="ws-table">
+        <thead><tr><th>Q</th><th>TOPIC</th><th>IF YOU GOT THIS WRONG</th><th>RETURN TO</th></tr></thead>
+        <tbody>
+          ${data.map(r => `<tr>
+            <td><span class="ws-qn">${r.q}</span></td>
+            <td style="font-size:0.85rem;">${r.topic}</td>
+            <td style="font-size:0.8rem;color:var(--muted);">${r.note}</td>
+            <td><span class="ws-mod">${r.module}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+  document.getElementById('ws-tables').innerHTML =
+    score +
+    table('NCLEX QUESTIONS', WEAK_SPOT_DATA.nclex, 'exam-badge-nclex') +
+    table('PTCB QUESTIONS',  WEAK_SPOT_DATA.ptcb,  'exam-badge-ptcb') +
+    table('USMLE QUESTIONS', WEAK_SPOT_DATA.usmle, 'exam-badge-usmle');
+}
+
+buildTables();
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmMastery | 01 — Transformation Mirror</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-home">
+    <div class="rx-icon">R<span>x</span></div>
+    <span>Home</span>
+  </a>
+  <div class="nav-steps">
+    <a href="01-transformation-mirror.html" class="nav-step active">01</a>
+    <a href="02-progressive-checkpoints.html" class="nav-step">02</a>
+    <a href="03-clinical-scenarios.html" class="nav-step">03</a>
+    <a href="04-suffix-decoder.html" class="nav-step">04</a>
+    <a href="05-exam-simulator.html" class="nav-step">05</a>
+    <a href="06-weak-spot-finder.html" class="nav-step">06</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="comp-header">
+    <div class="comp-num">01</div>
+    <div class="comp-title">
+      <h1>TRANSFORMATION MIRROR</h1>
+      <p>5 drugs you have never studied. Use only the suffix system.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p>The 5 drugs below do not appear anywhere in this book. You have never studied them. <strong>That is the point.</strong></p>
+    <p>Using only the suffix system you have studied, answer each question. Do not look anything up. Do not go back to the book. <span class="accent-c">Trust the system.</span></p>
+    <p class="accent-m" style="margin-bottom:0;">If you can reason through drugs you have never seen — the method worked.</p>
+  </div>
+
+  <div class="phase-tabs">
+    <button class="phase-tab active" id="tab-before" onclick="switchPhase('before')">PHASE 1 — BEFORE</button>
+    <button class="phase-tab"        id="tab-after"  onclick="switchPhase('after')">PHASE 2 — AFTER</button>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div id="phase-before">
+    <div class="drug-card">
+      <div class="drug-card-head">
+        <span class="drug-card-name">Bisoprolol</span>
+        <span class="sfx-tag sfx-olol">-olol</span>
+      </div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>What does it do to the heart?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>One critical nursing check before administering:</label><textarea placeholder="Your answer..."></textarea></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-head">
+        <span class="drug-card-name">Quinapril</span>
+        <span class="sfx-tag sfx-pril">-pril</span>
+      </div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>What is its main mechanism of action?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>One side effect that is a class trademark:</label><textarea placeholder="Your answer..."></textarea></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-head">
+        <span class="drug-card-name">Rosuvastatin</span>
+        <span class="sfx-tag sfx-statin">-statin</span>
+      </div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>What does it target in the body?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>One serious adverse effect to monitor for:</label><textarea placeholder="Your answer..."></textarea></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-head">
+        <span class="drug-card-name">Minocycline</span>
+        <span class="sfx-tag sfx-cycline">-cycline</span>
+      </div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>What type of infections does this class typically treat?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>One patient population where this class is contraindicated:</label><textarea placeholder="Your answer..."></textarea></div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-head">
+        <span class="drug-card-name">Lansoprazole</span>
+        <span class="sfx-tag sfx-prazole">-prazole</span>
+      </div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>What is the mechanism of action of this class?</label><textarea placeholder="Your answer..."></textarea></div>
+        <div><label>One long-term risk associated with this class:</label><textarea placeholder="Your answer..."></textarea></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full" onclick="revealAnswers()">REVEAL ANSWER KEY</button>
+  </div>
+
+  <!-- ANSWERS -->
+  <div id="phase-answers" class="hidden">
+    <div class="card" style="border-color:rgba(0,212,255,0.25);margin-bottom:1.25rem;">
+      <p style="font-family:var(--font-d);font-size:0.85rem;color:var(--cyan);letter-spacing:0.05em;margin-bottom:0.4rem;">ANSWER KEY — TRANSFORMATION MIRROR</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:0.9rem;">Only read this after you have answered all 5 questions.</p>
+    </div>
+
+    <div class="ans-card">
+      <div class="ans-card-head">
+        <span class="sfx-tag sfx-olol">Bisoprolol (-olol)</span>
+        <span class="ans-class">Beta-Blocker</span>
+      </div>
+      <div class="ans-body">
+        <p><strong>Effect on heart:</strong> Blocks beta receptors — slows heart rate, reduces force of contraction, lowers blood pressure</p>
+        <p><strong>Critical nursing check:</strong> Always check heart rate before administering. <span class="hl-c">Hold if HR is below 60.</span></p>
+        <p class="ans-why">💡 The suffix -olol tells you Beta-Blocker. Every Beta-Blocker follows the same rules. You did not need to study Bisoprolol. You already knew its class.</p>
+      </div>
+    </div>
+
+    <div class="ans-card">
+      <div class="ans-card-head">
+        <span class="sfx-tag sfx-pril">Quinapril (-pril)</span>
+        <span class="ans-class">ACE Inhibitor</span>
+      </div>
+      <div class="ans-body">
+        <p><strong>Mechanism:</strong> Blocks conversion of angiotensin I to angiotensin II — vessels relax, blood pressure drops</p>
+        <p><strong>Class trademark side effect:</strong> <span class="hl-c">Dry cough</span> — caused by bradykinin accumulation. Present in every -pril.</p>
+        <p class="ans-why">💡 The suffix -pril tells you ACE Inhibitor. The dry cough belongs to the entire class. Quinapril is new. The rules are not.</p>
+      </div>
+    </div>
+
+    <div class="ans-card">
+      <div class="ans-card-head">
+        <span class="sfx-tag sfx-statin">Rosuvastatin (-statin)</span>
+        <span class="ans-class">Statin</span>
+      </div>
+      <div class="ans-body">
+        <p><strong>Targets:</strong> Blocks HMG-CoA reductase in the liver — reduces LDL cholesterol production</p>
+        <p><strong>Serious adverse effect:</strong> <span class="hl-m">Myopathy</span> — muscle pain and weakness. Severe cases: rhabdomyolysis.</p>
+        <p class="ans-why">💡 The suffix -statin tells you exactly what this drug does and what to watch for.</p>
+      </div>
+    </div>
+
+    <div class="ans-card">
+      <div class="ans-card-head">
+        <span class="sfx-tag sfx-cycline">Minocycline (-cycline)</span>
+        <span class="ans-class">Tetracycline</span>
+      </div>
+      <div class="ans-body">
+        <p><strong>Typical infections:</strong> Broad spectrum — respiratory, skin, acne, atypical bacteria</p>
+        <p><strong>Contraindicated in:</strong> <span class="hl-c">Children under 8 and pregnant women</span> — permanent tooth discoloration and bone growth inhibition.</p>
+        <p class="ans-why">💡 The suffix -cycline tells you Tetracycline. The contraindications belong to the entire class.</p>
+      </div>
+    </div>
+
+    <div class="ans-card">
+      <div class="ans-card-head">
+        <span class="sfx-tag sfx-prazole">Lansoprazole (-prazole)</span>
+        <span class="ans-class">PPI</span>
+      </div>
+      <div class="ans-body">
+        <p><strong>Mechanism:</strong> Irreversibly blocks H+/K+ ATPase pump in gastric parietal cells — reduces acid production</p>
+        <p><strong>Long-term risk:</strong> Hypomagnesemia, increased C. difficile risk, reduced calcium absorption — <span class="hl-m">fracture risk.</span></p>
+        <p class="ans-why">💡 The suffix -prazole tells you PPI. The mechanism and long-term risks belong to the class.</p>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center;border-color:rgba(255,0,204,0.25);">
+      <p style="font-size:1.1rem;font-weight:600;margin-bottom:0.75rem;">If you got these right — you just did something most pharmacology students <span class="accent-m">cannot do.</span></p>
+      <p>You reasoned through drugs you had never seen. The suffix system gave you a tool <span class="accent-c">you will use for the rest of your career.</span></p>
+      <p class="accent-m" style="font-size:1.1rem;font-weight:600;margin-bottom:0;">That is the transformation.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <p style="font-family:var(--font-d);font-size:0.85rem;color:var(--cyan);margin-bottom:0.5rem;">PHASE 2 — AFTER THE BONUS</p>
+      <p style="color:var(--muted);margin-bottom:1rem;">Complete all 6 components, then return here and switch to Phase 2 to compare your answers.</p>
+      <button class="btn btn-secondary" onclick="switchPhase('after')">OPEN PHASE 2 →</button>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div id="phase-after" class="hidden">
+    <div class="card" style="border-color:rgba(0,212,255,0.3);">
+      <p style="font-family:var(--font-d);font-size:0.85rem;color:var(--cyan);margin-bottom:0.4rem;">PHASE 2 — AFTER THE BONUS</p>
+      <p style="margin-bottom:0;">Answer the same 5 questions again — <strong>without</strong> looking at Phase 1. The difference is your transformation.</p>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-card-head"><span class="drug-card-name">Bisoprolol</span><span class="sfx-tag sfx-olol">-olol</span></div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>What does it do to the heart?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>One critical nursing check before administering:</label><textarea placeholder="After the bonus..."></textarea></div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-card-head"><span class="drug-card-name">Quinapril</span><span class="sfx-tag sfx-pril">-pril</span></div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>What is its main mechanism of action?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>One side effect that is a class trademark:</label><textarea placeholder="After the bonus..."></textarea></div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-card-head"><span class="drug-card-name">Rosuvastatin</span><span class="sfx-tag sfx-statin">-statin</span></div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>What does it target in the body?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>One serious adverse effect to monitor for:</label><textarea placeholder="After the bonus..."></textarea></div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-card-head"><span class="drug-card-name">Minocycline</span><span class="sfx-tag sfx-cycline">-cycline</span></div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>What type of infections does this class typically treat?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>One patient population where this class is contraindicated:</label><textarea placeholder="After the bonus..."></textarea></div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-card-head"><span class="drug-card-name">Lansoprazole</span><span class="sfx-tag sfx-prazole">-prazole</span></div>
+      <div class="drug-card-body">
+        <div><label>What drug class does it belong to?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>What is the mechanism of action of this class?</label><textarea placeholder="After the bonus..."></textarea></div>
+        <div><label>One long-term risk associated with this class:</label><textarea placeholder="After the bonus..."></textarea></div>
+      </div>
+    </div>
+    <div class="card" style="text-align:center;border-color:rgba(255,0,204,0.25);">
+      <p style="font-size:1.05rem;font-weight:600;margin-bottom:0.5rem;">Compare your Phase 1 and Phase 2 answers.</p>
+      <p style="margin-bottom:0;">The difference between what you wrote before and what you write now <span class="accent-m">is your transformation.</span></p>
+    </div>
+  </div>
+
+  <div class="comp-nav">
+    <a href="index.html" class="btn btn-secondary">← Home</a>
+    <a href="02-progressive-checkpoints.html" class="btn btn-primary">Component 02 →</a>
+  </div>
+
+</div>
+
+<script>
+function switchPhase(phase) {
+  document.getElementById('phase-before').classList.toggle('hidden', phase !== 'before');
+  document.getElementById('phase-answers').classList.add('hidden');
+  document.getElementById('phase-after').classList.toggle('hidden', phase !== 'after');
+  document.getElementById('tab-before').classList.toggle('active', phase === 'before');
+  document.getElementById('tab-after').classList.toggle('active', phase === 'after');
+}
+function revealAnswers() {
+  document.getElementById('phase-before').classList.add('hidden');
+  document.getElementById('phase-answers').classList.remove('hidden');
+  window.scrollTo({ top: document.getElementById('phase-answers').offsetTop - 80, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

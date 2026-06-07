@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmMastery | 02 — Progressive Checkpoints</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-home">
+    <div class="rx-icon">R<span>x</span></div>
+    <span>Home</span>
+  </a>
+  <div class="nav-steps">
+    <a href="01-transformation-mirror.html" class="nav-step">01</a>
+    <a href="02-progressive-checkpoints.html" class="nav-step active">02</a>
+    <a href="03-clinical-scenarios.html" class="nav-step">03</a>
+    <a href="04-suffix-decoder.html" class="nav-step">04</a>
+    <a href="05-exam-simulator.html" class="nav-step">05</a>
+    <a href="06-weak-spot-finder.html" class="nav-step">06</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="comp-header">
+    <div class="comp-num">02</div>
+    <div class="comp-title">
+      <h1>PROGRESSIVE CHECKPOINTS</h1>
+      <p>One checkpoint after each Part. Watch your knowledge grow.</p>
+    </div>
+  </div>
+
+  <div class="cp-progress">
+    <div class="cp-progress-map" id="cp-map">
+      <div class="cp-node current" onclick="load(1)" id="pn1">I</div><div class="cp-line"></div>
+      <div class="cp-node"         onclick="load(2)" id="pn2">II</div><div class="cp-line"></div>
+      <div class="cp-node"         onclick="load(3)" id="pn3">III</div><div class="cp-line"></div>
+      <div class="cp-node"         onclick="load(4)" id="pn4">IV</div><div class="cp-line"></div>
+      <div class="cp-node"         onclick="load(5)" id="pn5">V</div><div class="cp-line"></div>
+      <div class="cp-node"         onclick="load(6)" id="pn6">VI</div><div class="cp-line"></div>
+      <div class="cp-node"         onclick="load(7)" id="pn7">VII</div>
+    </div>
+    <div class="cp-labels">
+      <span>The Grammar</span><span>Cardio</span><span>CNS</span><span>Endocrine</span><span>Anti-inf.</span><span>Resp/GI</span><span>Emergency</span>
+    </div>
+  </div>
+
+  <div id="cp-content"></div>
+
+  <div class="comp-nav">
+    <a href="01-transformation-mirror.html" class="btn btn-secondary">← 01</a>
+    <a href="03-clinical-scenarios.html" class="btn btn-primary">Component 03 →</a>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+let cur = 1;
+const typeClass = { connection:'connection', clinical:'clinical', suffix:'suffix' };
+const typeLabel = { connection:'CONNECTION', clinical:'CLINICAL BRIDGE', suffix:'SUFFIX LINK' };
+
+function load(n) {
+  cur = n;
+  const cp = CHECKPOINTS[n-1];
+  document.querySelectorAll('.cp-node').forEach((nd,i) => {
+    nd.classList.remove('current','done');
+    if (i+1 < n) nd.classList.add('done');
+    if (i+1 === n) nd.classList.add('current');
+  });
+  const qs = cp.questions.map((q,qi) => `
+    <div class="cp-q">
+      <span class="cp-q-type ${typeClass[q.type]}">${typeLabel[q.type]}</span>
+      <p>${q.question}</p>
+      <textarea placeholder="Your answer..." rows="3"></textarea>
+      <button class="btn-ghost" onclick="toggleAns(this)">SHOW ANSWER</button>
+      <div class="ans-reveal-box"><p>${q.answer}</p></div>
+    </div>`).join('');
+
+  document.getElementById('cp-content').innerHTML = `
+    <div class="cp-card">
+      <div class="cp-card-head">
+        <span class="cp-card-title">${cp.title}</span>
+        <span class="cp-card-sub">${cp.subtitle}</span>
+      </div>
+      <div class="cp-card-body">${qs}</div>
+    </div>
+    <div class="cp-nav-btns">
+      ${n>1 ? `<button class="btn btn-secondary" onclick="load(${n-1})">← Checkpoint ${n-1}</button>` : ''}
+      ${n<7 ? `<button class="btn btn-primary"   onclick="load(${n+1})">Checkpoint ${n+1} →</button>` : ''}
+    </div>`;
+  window.scrollTo({ top: document.getElementById('cp-content').offsetTop - 80, behavior:'smooth' });
+}
+
+function toggleAns(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? 'HIDE ANSWER' : 'SHOW ANSWER';
+}
+
+load(1);
+</script>
+</body>
+</html>

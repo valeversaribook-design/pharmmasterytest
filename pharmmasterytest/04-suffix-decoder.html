@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmMastery | 04 — Suffix Decoder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-home">
+    <div class="rx-icon">R<span>x</span></div>
+    <span>Home</span>
+  </a>
+  <div class="nav-steps">
+    <a href="01-transformation-mirror.html" class="nav-step">01</a>
+    <a href="02-progressive-checkpoints.html" class="nav-step">02</a>
+    <a href="03-clinical-scenarios.html" class="nav-step">03</a>
+    <a href="04-suffix-decoder.html" class="nav-step active">04</a>
+    <a href="05-exam-simulator.html" class="nav-step">05</a>
+    <a href="06-weak-spot-finder.html" class="nav-step">06</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="comp-header">
+    <div class="comp-num">04</div>
+    <div class="comp-title">
+      <h1>SUFFIX DECODER CHALLENGE</h1>
+      <p>10 drug names. Never seen in this book. Trust the system.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p>For each drug, using only the suffix, write: <span class="accent-c">Drug class | Main mechanism | Most important side effect | One clinical note</span></p>
+    <p class="accent-m" style="margin-bottom:0;">This is the system working on its own.</p>
+  </div>
+
+  <div id="dec-questions"></div>
+
+  <button class="btn btn-primary btn-full" id="reveal-btn" onclick="revealAll()">REVEAL ANSWER KEY</button>
+
+  <div id="dec-answers" class="hidden"></div>
+
+  <div class="comp-nav">
+    <a href="03-clinical-scenarios.html" class="btn btn-secondary">← 03</a>
+    <a href="05-exam-simulator.html" class="btn btn-primary">Component 05 →</a>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+function build() {
+  document.getElementById('dec-questions').innerHTML = DECODER_DRUGS.map(d => `
+    <div class="dec-card">
+      <div class="dec-head">
+        <span class="dec-num">${d.num}</span>
+        <span style="font-family:var(--font-d);font-size:1rem;font-weight:700;">${d.name}</span>
+        <span class="sfx-tag sfx-${d.tagClass}">${d.suffix}</span>
+      </div>
+      <div class="dec-grid">
+        ${d.fields.map(f => `<div><label>${f}</label><input type="text" placeholder="..."></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function revealAll() {
+  document.getElementById('reveal-btn').style.display = 'none';
+  const c = document.getElementById('dec-answers');
+  c.classList.remove('hidden');
+  c.innerHTML = `
+    <div class="card" style="border-color:rgba(0,212,255,0.25);margin-bottom:1.25rem;">
+      <p style="font-family:var(--font-d);font-size:0.85rem;color:var(--cyan);letter-spacing:0.05em;margin-bottom:0;">ANSWER KEY — SUFFIX DECODER CHALLENGE</p>
+    </div>
+    ${DECODER_DRUGS.map(d => `
+      <div class="dec-ans-block">
+        <div class="dec-ans-head">
+          <span class="dec-num" style="color:var(--cyan);">${d.num}</span>
+          <span class="sfx-tag sfx-${d.tagClass}">${d.name} (${d.suffix})</span>
+        </div>
+        <div class="dec-ans-body">
+          ${d.fields.map((f,fi) => `
+            <div class="dec-ans-f">
+              <div class="da-lbl">${f}</div>
+              <div class="da-val">${d.answers[fi]}</div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('')}
+    <div class="card" style="text-align:center;border-color:rgba(255,0,204,0.25);">
+      <p style="font-size:1.05rem;font-weight:600;margin-bottom:0.6rem;">Ten drugs you had never seen. <span class="accent-m">Ten correct answers you already had inside you.</span></p>
+      <p>You did not look them up. You did not guess.</p>
+      <p class="accent-c" style="font-size:1.05rem;font-weight:600;margin-bottom:0;">You decoded them. That is the system. That is you.</p>
+    </div>`;
+  window.scrollTo({ top: c.offsetTop - 80, behavior: 'smooth' });
+}
+
+build();
+</script>
+</body>
+</html>
